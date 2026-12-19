@@ -1,0 +1,161 @@
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0d1b23;
+  color: #f1f5f9;
+  font-family: system-ui, sans-serif;
+}
+
+.game {
+  max-width: 440px;
+  margin: auto;
+  padding: 20px 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+}
+
+header span { color: #a9c9cf; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stats div {
+  background: #152b35;
+  padding: 12px;
+  border: 1px solid #294651;
+  border-radius: 12px;
+  color: #a9c9cf;
+  font-size: 0.85rem;
+}
+
+.stats strong {
+  display: block;
+  color: #5eead4;
+  font-size: 1.3rem;
+}
+
+.lake {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#b6dfe5, #e6eee1);
+}
+
+.water {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(#458f99, #163f51);
+  border-top: 3px solid #9ed4cd;
+}
+
+.bobber {
+  display: none;
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  width: 16px;
+  height: 20px;
+  border: 2px s---d #fff;
+  border-radius: 50%;
+  background: linear-gradient(#f43f5e 50%, #fff 50%);
+  animation: bob 0.9s ease-in-out infinite alternate;
+}
+
+.lake.waiting .bobber,
+.lake.bite .bobber {
+  display: block;
+}
+
+.lake.bite .bobber {
+  animation-duration: 0.14s;
+}
+
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(5px); }
+}
+
+#status {
+  min-height: 24px;
+  text-align: center;
+  color: #c5e6de;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #5eead4;
+  color: #0d1b23;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+/* Fishing minigame */
+#minigame {
+  margin-top: 18px;
+}
+
+.reel-track {
+  position: relative;
+  height: 42px;
+  background: #152b35;
+  border: 2px solid #294651;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#controlBar {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  bottom: 3px;
+  width: 30%;
+  transform: translateX(-50%);
+  border: 2px solid #5eead4;
+  border-radius: 6px;
+  background: #2a7771;
+}
+
+#fishMarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.4rem;
+}
+
+#minigame label {
+  display: block;
+  margin: 10px 0 4px;
+  color: #a9c9cf;
+  font-size: 0.85rem;
+}
+
+#catchProgress {
+  width: 100%;
+  height: 16px;
+  accent-color: #5eead4;
+}
+
+#fishBtn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
